@@ -9,7 +9,7 @@
 -- See https://wiki.hypr.land/Configuring/Monitors/
 
 hl.monitor({
-	output = "DP-3",
+	output = "DP-4",
 	mode = "5120x1440@120",
 	position = "0x0",
 	scale = 1,
@@ -23,7 +23,7 @@ hl.monitor({
 })
 
 hl.monitor({
-	output = "HDMI-A-2",
+	output = "HDMI-A-3",
 	mode = "2560x1600@60",
 	position = "-5120x0",
 	scale = 1,
@@ -37,7 +37,7 @@ hl.workspace_rule({
 
 hl.workspace_rule({
 	workspace = 10,
-	monitor = "HDMI-A-2",
+	monitor = "HDMI-A-3",
 	default = true,
 })
 
@@ -320,7 +320,7 @@ hl.device({
 
 hl.device({
 	name = "wacom-intuos-s-pen",
-	output = "DP-3",
+	output = "DP-4",
 	region_size = { 2560, 1440 },
 	region_position = { 1280, 0 },
 	active_area_size = { 152, 85.5 },
@@ -328,7 +328,7 @@ hl.device({
 
 hl.device({
 	name = "wacom-cintiq-16-pen",
-	output = "HDMI-A-2",
+	output = "HDMI-A-3",
 })
 
 --##################
@@ -380,9 +380,9 @@ hl.bind(mainMod .. " + " .. "O", hl.dsp.layout("orientationcycle right center"))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "toggle" }))
 
 -- Toggle off Wacom
-hl.bind(mainMod .. " + ALT + 0", hl.dsp.dpms({ action = "toggle", monitor = "HDMI-A-2" }))
+hl.bind(mainMod .. " + ALT + 0", hl.dsp.dpms({ action = "toggle", monitor = "HDMI-A-3" }))
 
-hl.bind(mainMod .. " + ALT + 1", hl.dsp.dpms({ action = "toggle", monitor = "DP-3" }))
+hl.bind(mainMod .. " + ALT + 1", hl.dsp.dpms({ action = "toggle", monitor = "DP-4" }))
 
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("sketchlayer"))
 

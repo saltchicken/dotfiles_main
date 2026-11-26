@@ -8,3 +8,11 @@
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 --
 
+vim.api.nvim_create_autocmd("TextYankPost", {
+  desc = "Move cursor to the end of yanked text",
+  callback = function()
+    if vim.v.event.operator == "y" then
+      vim.cmd("normal! `]")
+    end
+  end,
+})

@@ -1,0 +1,38 @@
+[global]
+    font = "FiraCode Nerd Font 12"
+    background = "#1E2229A6"
+    foreground = "#16A085"
+    frame_color = "#16A085"
+    frame_width = 2
+    corner_radius = 7
+    min_icon_size = 0
+    max_icon_size = 48
+    origin = top-center
+    width = 1000
+    height = (0, 300)
+    offset = (60, 60)
+    padding = 25
+    horizontal_padding = 25
+    alignment = center
+    notification_limit = 10
+    layer = top
+    markup = full
+    stack_duplicates = true
+    show_indicators = no
+    separator_height = 0
+    progress_bar = false
+
+[urgency_low]
+    background = "#1E2229A6"
+    foreground = "#16A085"
+    timeout = 0
+
+[urgency_normal]
+    background = "#1E2229A6"
+    foreground = "#16A085"
+    timeout = 0
+
+[urgency_critical]
+    background = "#1E2229A6"
+    foreground = "#16A085"
+    timeout = 0

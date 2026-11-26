@@ -1,6 +1,6 @@
 max-visible=10
 layer=top
-font=FiraCode Nerd Font 10
+font=FiraCode Nerd Font 12
 background-color=#1E2229A6
 text-color=#16A085
 border-color=#16A085
@@ -9,5 +9,7 @@ max-icon-size=48
 default-timeout=0
 anchor=top-center
 text-alignment=center
-width=720
+width=1000
+height=500
 margin=60
+padding=25
