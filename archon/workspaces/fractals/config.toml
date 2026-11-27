@@ -1,0 +1,7 @@
+workspace = "/home/saltchicken/Projects/fractals"
+
+[workspace_snapshot]
+# git_root = true
+# tree_only = false
+# include = ["**/*"]
+# exclude = ["target/**", "node_modules/**", "Cargo.lock", "!.gitignore"]

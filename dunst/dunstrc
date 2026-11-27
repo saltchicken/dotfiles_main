@@ -21,6 +21,7 @@
     show_indicators = no
     separator_height = 0
     progress_bar = false
+    dmenu = "wofi --dmenu"
 
 [urgency_low]
     background = "#1E2229A6"

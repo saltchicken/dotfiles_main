@@ -1,0 +1,153 @@
+[ui]
+style_code_blocks = false
+# chat_padding_left = 10
+# chat_padding_right = 14
+chat_padding_right = 4
+
+[app]
+read_roots = ["~/.cargo/registry/src", "~/.local/share/archon/sessions"]
+http_allow_private = true
+allow_hidden = true
+
+task_autoloop = true
+task_autoloop_ignore_blocked = false
+task_autoloop_max_turns = 25
+auto_approve = [
+    "read_file",
+    "search",
+    "repo_map",
+    "workspace_snapshot",
+    "fs:list",
+    "git:status",
+    "git:diff",
+    "git:log",
+    "git:show",
+    "git:blame",
+    "git:branch",
+    "cargo:check",
+    "cargo:clippy",
+    "cargo:fmt",
+    "cargo:fmt_check",
+    "cargo:metadata",
+    "cargo:doc",
+    "cargo:test",
+    "cargo:info",
+    "system:*",
+    "dotfiles:list",
+    "dotfiles:read",
+    "dotfiles:search",
+    "dotfiles:validate",
+    "notify",
+    "memory:list",
+    "memory:read",
+    "skill:list",
+    "skill:read",
+    "skill:check",
+    "github_repo:list",
+    "github_repo:read",
+    "browser:snapshot",
+    "browser:read",
+    "browser:find",
+    "browser:status",
+    "task:list",
+    "task:add",
+    "task:update",
+    "task:remove",
+    "task:clear",
+    "todo:*",
+]
+default_model = "qwen3.8:27b"
+enabled_tools = [
+    "cargo",
+    "create_file",
+    "edit_file",
+    "fetch_url",
+    "fs",
+    "git",
+    "memory",
+    "notify",
+    "read_file",
+    "repo_map",
+    "skill",
+    "search",
+    "workspace_snapshot",
+    "dotfiles",
+    "process",
+    "github_repo",
+    "browser",
+    "session",
+    "sqlite",
+    "schedule",
+    "task",
+    "todo",
+]
+history_dir = "~/.local/share/archon/sessions"
+max_msg_lines = 25
+skills_dir = "~/.config/archon/skills"
+compact_skill = "compact"
+
+[gemini]
+api_key = ""
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+chat_timeout = 600
+status_timeout = 5
+
+[[models]]
+context = 196608
+max_tool_output_size = 1524288
+name = "qwen3.8:27b"
+
+[[models]]
+context = 1048576
+max_tool_output_size = 2097152
+name = "gemini-4-hydrogen"
+
+[[models]]
+context = 1048576
+max_tool_output_size = 2097152
+name = "gemini-4-argon"
+
+[[models]]
+context = 1048576
+max_tool_output_size = 2097152
+name = "gemini-4-neon"
+
+[[models]]
+context = 1048576
+max_tool_output_size = 2097152
+name = "gemini-4-carbon"
+
+[ollama]
+api_key = ""
+base_url = "http://localhost:11434"
+chat_timeout = 180
+status_timeout = 2
+
+[[system_presets]]
+name = "None"
+prompt = ""
+
+[[system_presets]]
+name = "Helpful Assistant"
+prompt = "You are a highly capable and helpful AI visual assistant. Provide concise and accurate answers."
+
+[[system_presets]]
+name = "JSON Only"
+prompt = "You are a data extractor. Only output valid JSON. Do not include markdown or explanations."
+
+[workspace_snapshot]
+exclude = [
+    "target/**",
+    "node_modules/**",
+    "Cargo.lock",
+]
+file = []
+git_root = true
+include = ["**/*"]
+include_in_tree = ["Cargo.lock"]
+max_files = 10000
+max_size = 1048576
+
+[dotfiles]
+allowed_dirs = ["kitty", "hypr", "fish", "nvim", "mpv", "dunst", "archon"]
+repo_url = "saltchicken/dotfiles.git"

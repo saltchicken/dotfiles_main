@@ -1,0 +1,25 @@
+workspace = "/home/saltchicken/Projects/archon"
+
+[workspace_snapshot]
+git_root = true
+include = ["**/*.rs", "**/*.toml", "**/*.md"]
+exclude = ["target/**", "Cargo.lock", "TODO.txt"]
+include_in_tree = ["Cargo.lock", "src/tools/**", "tests/**", "!src/tools/todo.rs", "!src/tools/task.rs"]
+# file = ["~/.config/archon/config.toml", "~/.config/archon/MEMORY.md", "~/.config/archon/workspaces/archon/config.toml", "~/.config/archon/workspaces/archon/**"]
+file = ["~/.config/archon/config.toml", "~/.config/archon/workspaces/archon/config.toml"]
+max_size = 1048576
+max_files = 10000
+
+[[schedules]]
+name = "test-notify"
+on_calendar = "*-*-* *:0/10:00"
+prompt = "Send a funny joke using the notify tool"
+# auto_approve defaults to false — do NOT set to true unless you want blind approval
+# no_tools defaults to false
+# save_session defaults to false (won't clutter TUI history)
+# skill = "notify"              # optional: restrict to notify skill's tools
+# model = "qwen3.8:27b"         # optional: override model
+# system_prompt = "..."         # optional
+# persistent = true             # default: catch up if machine was off
+# enabled = true                # default: timer starts immediately on sync
+

@@ -725,6 +725,7 @@ end)
 --################################
 
 hl.on("hyprland.start", function()
+	hl.exec_cmd("dunst")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("[workspace special:magic silent] kitty --class magic-term")
 end)
