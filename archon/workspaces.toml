@@ -1,0 +1,28 @@
+[archon]
+workspace = "/home/saltchicken/Projects/archon"
+
+[archon.workspace_snapshot]
+git_root = true
+include = ["**/*.rs", "**/*.toml", "**/*.md"]
+exclude = ["target/**", "Cargo.lock", "TODO.txt"]
+include_in_tree = ["src/ui/**", "src/tools/**", "!src/tools/executor/*", "tests/**", "skills/**", "src/skills/**", "Cargo.lock"]
+file = ["~/.config/archon/config.toml", "~/.config/archon/workspaces.toml"]
+max_size = 1048576
+max_files = 10000
+
+[[archon.schedules]]
+name = "test-notify"
+on_calendar = "*-*-* *:0/10:00"
+prompt = "Send a funny joke using the notify tool"
+
+[saltchicken]
+workspace = "/home/saltchicken"
+
+[saltchicken.app]
+enabled_tools = ["dotfiles"]
+
+[fractals]
+workspace = "/home/saltchicken/Projects/fractals"
+
+[whitenoise]
+workspace = "/home/saltchicken/Projects/whitenoise"

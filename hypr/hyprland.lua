@@ -8,22 +8,28 @@
 
 -- See https://wiki.hypr.land/Configuring/Monitors/
 
+local mainMod = "SUPER"
+
+local mon_main = "DP-4"
+local mon_below = "HDMI-A-3"
+local mon_virtual = "VIRTUAL-1"
+
 hl.monitor({
-	output = "DP-4",
+	output = mon_main,
 	mode = "5120x1440@120",
 	position = "0x0",
 	scale = 1,
 })
 
 hl.monitor({
-	output = "VIRTUAL-1",
+	output = mon_virtual,
 	mode = "1920x1080@60",
 	position = "5501x0",
 	scale = 1,
 })
 
 hl.monitor({
-	output = "HDMI-A-3",
+	output = mon_below,
 	mode = "2560x1600@60",
 	position = "-5120x0",
 	scale = 1,
@@ -31,13 +37,13 @@ hl.monitor({
 
 hl.workspace_rule({
 	workspace = 9,
-	monitor = "VIRTUAL-1",
+	monitor = mon_virtual,
 	default = true,
 })
 
 hl.workspace_rule({
 	workspace = 10,
-	monitor = "HDMI-A-3",
+	monitor = mon_below,
 	default = true,
 })
 
@@ -61,16 +67,6 @@ hl.window_rule({
 	center = true,
 })
 
--- hl.window_rule({
--- 	name = "center-zenity-ollama-vision",
--- 	match = {
--- 		class = "^zenity$",
--- 		title = "^Ollama Vision.*",
--- 	},
--- 	float = true,
--- 	center = true,
--- })
-
 --##################
 
 --## MY PROGRAMS ###
@@ -83,21 +79,11 @@ local fileManager = "dolphin"
 
 local menu = "fuzzel"
 
---################
-
---## AUTOSTART ###
-
---################
-
---################
-
---## Programs
-
---############################
+--####################
 
 --## ENVIRONMENT VARIABLES ###
 
---############################
+--####################
 
 hl.env("XCURSOR_SIZE", 24)
 
@@ -106,30 +92,6 @@ hl.env("HYPRCURSOR_SIZE", 24)
 -- Qt environment
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-
---##################
-
---## PERMISSIONS ###
-
---##################
-
--- See https://wiki.hypr.land/Configuring/Permissions/
-
--- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
-
--- for security reasons
-
--- ecosystem {
-
---   enforce_permissions = 1
-
--- }
-
--- permission = /usr/(bin|local/bin)/grim, screencopy, allow
-
--- permission = /usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland, screencopy, allow
-
--- permission = /usr/(bin|local/bin)/hyprpm, plugin, allow
 
 --####################
 
@@ -202,57 +164,11 @@ hl.config({
 	},
 })
 
--- Ref https://wiki.hypr.land/Configuring/Workspace-Rules/
-
--- "Smart gaps" / "No gaps when only"
-
--- uncomment all if you wish to use that.
-
--- workspace = w[tv1], gapsout:0, gapsin:0
-
--- workspace = f[1], gapsout:0, gapsin:0
-
--- windowrule {
-
---     name = no-gaps-wtv1
-
---     match:float = false
-
---     match:workspace = w[tv1]
-
---
-
---     border_size = 0
-
---     rounding = 0
-
--- }
-
---
-
--- windowrule {
-
---     name = no-gaps-f1
-
---     match:float = false
-
---     match:workspace = f[1]
-
---
-
---     border_size = 0
-
---     rounding = 0
-
--- }
-
 -- See https://wiki.hypr.land/Configuring/Dwindle-Layout/ for more
 
 hl.config({
 	dwindle = {
-		-- pseudotile = true # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
 		preserve_split = true,
-		-- You probably want this
 	},
 })
 
@@ -266,7 +182,6 @@ hl.config({
 		mfact = 0.5,
 		new_on_active = "after",
 		drop_at_cursor = true,
-		-- new_on_top = true
 	},
 })
 
@@ -293,8 +208,6 @@ hl.config({
 	input = {
 		kb_layout = "us",
 		follow_mouse = 1,
-		sensitivity = 0,
-		-- -1.0 - 1.0, 0 means no modification.
 		touchpad = {
 			natural_scroll = false,
 		},
@@ -319,16 +232,8 @@ hl.device({
 })
 
 hl.device({
-	name = "wacom-intuos-s-pen",
-	output = "DP-4",
-	region_size = { 2560, 1440 },
-	region_position = { 1280, 0 },
-	active_area_size = { 152, 85.5 },
-})
-
-hl.device({
 	name = "wacom-cintiq-16-pen",
-	output = "HDMI-A-3",
+	output = mon_below,
 })
 
 --##################
@@ -338,10 +243,6 @@ hl.device({
 --##################
 
 -- See https://wiki.hypr.land/Configuring/Keywords/
-
-local mainMod = "SUPER"
-
--- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
 
@@ -360,12 +261,6 @@ hl.bind(mainMod .. " + " .. "V", hl.dsp.window.float())
 
 hl.bind(mainMod .. " + " .. "SPACE", hl.dsp.exec_cmd(menu))
 
--- hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo())
-
--- dwindle
-
--- bind = $mainMod, J, layoutmsg, togglesplit # dwindle
-
 -- Master Layout Controls
 
 hl.bind(mainMod .. " + " .. "F", hl.dsp.layout("swapwithmaster"))
@@ -380,9 +275,9 @@ hl.bind(mainMod .. " + " .. "O", hl.dsp.layout("orientationcycle right center"))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "toggle" }))
 
 -- Toggle off Wacom
-hl.bind(mainMod .. " + ALT + 0", hl.dsp.dpms({ action = "toggle", monitor = "HDMI-A-3" }))
+hl.bind(mainMod .. " + ALT + 0", hl.dsp.dpms({ action = "toggle", monitor = mon_below }))
 
-hl.bind(mainMod .. " + ALT + 1", hl.dsp.dpms({ action = "toggle", monitor = "DP-4" }))
+hl.bind(mainMod .. " + ALT + 1", hl.dsp.dpms({ action = "toggle", monitor = mon_main }))
 
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("sketchlayer"))
 
@@ -413,49 +308,13 @@ hl.bind(mainMod .. " + " .. "k", hl.dsp.focus({ direction = "up" }))
 
 hl.bind(mainMod .. " + " .. "j", hl.dsp.focus({ direction = "down" }))
 
--- Switch workspaces with mainMod + [0-9]
-
-hl.bind(mainMod .. " + " .. 1, hl.dsp.focus({ workspace = 1 }))
-
-hl.bind(mainMod .. " + " .. 2, hl.dsp.focus({ workspace = 2 }))
-
-hl.bind(mainMod .. " + " .. 3, hl.dsp.focus({ workspace = 3 }))
-
-hl.bind(mainMod .. " + " .. 4, hl.dsp.focus({ workspace = 4 }))
-
-hl.bind(mainMod .. " + " .. 5, hl.dsp.focus({ workspace = 5 }))
-
-hl.bind(mainMod .. " + " .. 6, hl.dsp.focus({ workspace = 6 }))
-
-hl.bind(mainMod .. " + " .. 7, hl.dsp.focus({ workspace = 7 }))
-
-hl.bind(mainMod .. " + " .. 8, hl.dsp.focus({ workspace = 8 }))
-
-hl.bind(mainMod .. " + " .. 9, hl.dsp.focus({ workspace = 9 }))
-
-hl.bind(mainMod .. " + " .. 0, hl.dsp.focus({ workspace = 10 }))
-
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 1, hl.dsp.window.move({ workspace = 1 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 2, hl.dsp.window.move({ workspace = 2 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 3, hl.dsp.window.move({ workspace = 3 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 4, hl.dsp.window.move({ workspace = 4 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 5, hl.dsp.window.move({ workspace = 5 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 6, hl.dsp.window.move({ workspace = 6 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 7, hl.dsp.window.move({ workspace = 7 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 8, hl.dsp.window.move({ workspace = 8 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 9, hl.dsp.window.move({ workspace = 9 }))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 0, hl.dsp.window.move({ workspace = 10 }))
+-- Switch workspaces with mainMod + [0-9], move window with mainMod + SHIFT + [0-9]
+local ws_keys = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0 }
+for i, key in ipairs(ws_keys) do
+	local ws = (key == 0) and 10 or key
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = ws }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
+end
 
 -- Example special workspace (scratchpad)
 
@@ -492,10 +351,6 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 -- Requires playerctl
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
@@ -543,21 +398,7 @@ hl.window_rule({
 	float = true,
 })
 
--- windowrule {
-
---     name = default-1440p
-
---     match:class = .*
-
---     pseudo = false
-
---     # size = 1920 1080
-
---     size = 2560 1440
-
--- }
-
--- 1. Target specific apps for the large 1440p size (Replace kitty/dolphin with your preferences)
+-- Target specific apps for the large 1440p size
 
 hl.window_rule({
 	name = "default-1440p",
@@ -601,73 +442,6 @@ hl.window_rule({
 	workspace = "special:magic",
 	pseudo = true,
 	size = { 1800, 1200 },
-})
-
-hl.window_rule({
-	name = "float-all-godot-debugs",
-	match = {
-		class = "^(Godot|Sandbox)$",
-		title = "^(Sandbox \\(DEBUG\\))$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "float-all-bevy-debugs",
-	match = {
-		title = "^(topdown|Physics Simulator Shell|Hello World|Fractal Flame Software Renderer)$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "float-all-cam",
-	match = {
-		title = "^(cam)$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "float-all-vishape",
-	match = {
-		title = "^(vishape)$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "float-all-pendragon",
-	match = {
-		title = "^(Pendragon)$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "frameshader",
-	match = {
-		title = "^frameshader$",
-	},
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "krita-no-decoration",
-	match = {
-		class = "^krita$",
-	},
-	border_size = 0,
-	rounding = 0,
-	decorate = false,
-	no_shadow = true,
-	-- opacity = 0.5,
 })
 
 --###############################
