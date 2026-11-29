@@ -422,6 +422,18 @@ hl.window_rule({
 	size = { 800, 600 },
 })
 
+-- Google Chrome: open floating at fixed position
+
+hl.window_rule({
+	name = "chrome-floating",
+	match = {
+		class = "google-chrome",
+	},
+	float = true,
+	size = { 1405, 1141 },
+	move = { 3686, 67 },
+})
+
 -- 3. Force system/authentication popups to float and center
 
 hl.window_rule({
