@@ -5,7 +5,7 @@ workspace = "/home/saltchicken/Projects/archon"
 git_root = true
 include = ["**/*.rs", "**/*.toml", "**/*.md"]
 exclude = ["target/**", "Cargo.lock", "TODO.txt"]
-include_in_tree = ["src/ui/**", "src/tools/**", "!src/tools/executor/*", "tests/**", "skills/**", "src/skills/**", "Cargo.lock"]
+include_in_tree = ["src/ui/**", "src/tools/**", "!src/tools/edit_file.rs", "!src/tools/executor/utils/edit.rs", "tests/**", "skills/**", "src/skills/**", "Cargo.lock"]
 file = ["~/.config/archon/config.toml", "~/.config/archon/workspaces.toml"]
 max_size = 1048576
 max_files = 10000
@@ -26,3 +26,24 @@ workspace = "/home/saltchicken/Projects/fractals"
 
 [whitenoise]
 workspace = "/home/saltchicken/Projects/whitenoise"
+
+[insight]
+workspace = "/home/saltchicken/Projects/insight"
+
+[test_sandbox]
+workspace = "/home/saltchicken/Projects/test_sandbox"
+
+[Projects]
+workspace = "/home/saltchicken/Projects"
+
+[delete_me_test]
+workspace = "/home/saltchicken/delete_me_test"
+
+[Projects-delete_me_test]
+workspace = "/home/saltchicken/Projects/delete_me_test"
+
+[infinite_radio]
+workspace = "/home/saltchicken/Projects/infinite_radio"
+
+[sandbox]
+workspace = "/home/saltchicken/Projects/sandbox"

@@ -9,7 +9,7 @@ rust_ops = ["cargo", "git", "fs", "process"]
 personal = ["dotfiles", "notify", "memory", "todo", "schedule"]
 
 [app]
-default_model = "qwen3.8:27b"
+default_model = "qwen3.8:27b-local"
 history_dir = "~/.local/share/archon/sessions"
 skills_dir = "~/.config/archon/skills"
 compact_skill = "compact"
@@ -21,12 +21,13 @@ http_allow_private = false
 read_roots = ["~/.cargo/registry/src", "~/.local/share/archon/sessions"]
 
 auto_compact = true
-auto_compact_threshold = 0.75
+auto_compact_threshold = 0.85
 auto_compact_cooldown_turns = 0
 
-plan_autoloop = true
-plan_autoloop_ignore_blocked = false
+plan_autoloop = false
 plan_autoloop_max_turns = 25
+
+plan_show_all = false
 
 core_tools = ["@core_dev"]
 max_loaded_tools = 16
@@ -40,6 +41,7 @@ enabled_tools = [
     "session",
     "skill",
     "sqlite",
+    "knowledge",
 ]
 
 # Read-only / low-risk baseline (`load_tools` is always auto-approved in code)
@@ -58,6 +60,7 @@ auto_approve = [
     "git:show",
     "git:blame",
     "git:branch",
+    "cargo:build",
     "cargo:check",
     "cargo:clippy",
     "cargo:test",
@@ -84,6 +87,8 @@ auto_approve = [
     "dotfiles:diff",
     "memory:list",
     "memory:read",
+    "knowledge:query",
+    "knowledge:list",
     "skill:list",
     "skill:read",
     "skill:check",
@@ -95,18 +100,28 @@ auto_approve = [
     "sqlite:schema",
     "sqlite:query",
 
-    # Web, GitHub & browser (read-only)
+    # Web, GitHub & browser (read-only & telemetry)
     "github_repo:list",
     "github_repo:read",
     "github_repo:search",
-    "browser:snapshot",
-    "browser:read",
-    "browser:find",
     "browser:status",
+    "browser:tabs",
+    "browser:read",
+    "browser:capture",
+    "browser:extract",
+    "browser:find",
+    "browser:locate",
+    "browser:snapshot",
+    "browser:wait_for",
+    "browser:wait_idle",
+    "browser:events",
+    "browser:console",
+    "browser:network",
 
     # Notifications & task tracking
     "notify",
-    "plan:*",
+    "plan:remove",
+    "plan:clear",
     "todo:*",
 ]
 
@@ -118,18 +133,32 @@ status_timeout = 5
 
 [ollama]
 api_key = ""
-base_url = "http://localhost:11434"
 chat_timeout = 180
 status_timeout = 2
 
 [[models]]
-name = "qwen3.8:27b"
+name = "qwen3.8:27b-local"
+api_model = "qwen3.8:27b"
+base_url = "http://localhost:11434"
 context = 196608
-max_tool_output_size = 1524288
+max_tool_output_size = 524288
+think = "medium"   # or "low" / "medium" / false — omit for the "medium" default
 num_predict = 16384
 temperature = 0.2
 repeat_penalty = 1.05
 num_batch = 256
+
+[[models]]
+name = "qwen3.8:27b-q8_0-remote"
+api_model = "qwen3.8:27b-q8_0"
+base_url = "http://localhost:11435"
+context = 262144
+max_tool_output_size = 524288
+think = "medium"   # or "low" / "medium" / false — omit for the "medium" default
+num_predict = 16384
+temperature = 0.2
+repeat_penalty = 1.0
+num_batch = 2048
 
 [[models]]
 name = "gemini-4-hydrogen"
@@ -178,4 +207,4 @@ max_size = 1048576
 
 [dotfiles]
 allowed_dirs = ["kitty", "hypr", "fish", "nvim", "mpv", "dunst", "archon"]
-repo_url = "saltchicken/dotfiles.git"
+repo_url = "saltchicken/dotfiles_main.git"

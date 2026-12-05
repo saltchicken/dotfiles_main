@@ -16,7 +16,7 @@ local mon_virtual = "VIRTUAL-1"
 
 hl.monitor({
 	output = mon_main,
-	mode = "5120x1440@120",
+	mode = "5120x1440@60",
 	position = "0x0",
 	scale = 1,
 })
@@ -131,14 +131,14 @@ hl.config({
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
 		shadow = {
-			enabled = true,
+			enabled = false,
 			range = 4,
 			render_power = 3,
 			color = "rgba(1a1a1aee)",
 		},
 		-- https://wiki.hypr.land/Configuring/Variables/#blur
 		blur = {
-			enabled = true,
+			enabled = false,
 			size = 1,
 			passes = 1,
 			vibrancy = 0.1696,
