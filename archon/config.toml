@@ -1,7 +1,7 @@
 [ui]
 # chat_padding_left = 10
 # chat_padding_right = 14
-chat_padding_right = 5
+chat_padding_right = 4
 
 [tool_groups]
 core_dev = ["read_file", "edit_file", "create_file", "search", "repo_map", "plan", "ask_user", "workspace_snapshot"]
